@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "duelanalyzer",
+  "version": "${version}",
+  "name": "Clutch",
+  "description": "Records your PvP duels silently and shows a post-fight analysis with stats, key moments and tips.",
+  "authors": [],
+  "license": "MIT",
+  "icon": "assets/duelanalyzer/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.duelanalyzer.DuelAnalyzerClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": ">=26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
