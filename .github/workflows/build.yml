@@ -1,0 +1,39 @@
+name: Build Mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.5.1
+
+      - name: Build
+        run: |
+          echo "Dateien im Repository:"
+          find . -maxdepth 3 -not -path './.git/*' -not -path './.git'
+          SG=$(find . \( -name settings.gradle -o -name settings.gradle.kts \) -not -path './.git/*' | head -n 1)
+          if [ -z "$SG" ]; then
+            echo "FEHLER: Kein Gradle-Projekt (settings.gradle) im Repository gefunden"
+            exit 1
+          fi
+          echo "Baue Projekt in: $(dirname "$SG")"
+          cd "$(dirname "$SG")"
+          gradle build --stacktrace
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: mod-jar
+          path: "**/build/libs/*.jar"
